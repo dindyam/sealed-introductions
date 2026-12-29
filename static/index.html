@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sealed Introductions</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div>
+    <p class="eyebrow">Personal matchmaker agent</p>
+    <h1>Sealed Introductions</h1>
+    <p class="lede">It finds the other side, explains the match, and refuses reveal until both sides say yes and terms are clear.</p>
+  </div>
+  <button id="sweaterToggle" type="button">Sweater Mode</button>
+</header>
+<div id="sweaterBanner" hidden>Formal occasions only, Sweater Mode is on.</div>
+<main>
+  <section aria-label="Desk">
+    <h2>Desk</h2>
+    <div id="desk" class="grid"></div>
+    <p id="connector" class="note"></p>
+    <button id="resetSeed" type="button">Reset seed</button>
+  </section>
+  <section aria-label="Add card">
+    <h2>Add a want or offer card</h2>
+    <form id="cardForm">
+      <label>Side
+        <select name="side"><option value="want">want</option><option value="offer">offer</option></select>
+      </label>
+      <label>Category <input name="category" required placeholder="packaging"></label>
+      <label>Place <input name="place" required placeholder="North City"></label>
+      <label>Budget
+        <select name="budget"><option>small</option><option selected>medium</option><option>large</option></select>
+      </label>
+      <label>Timeline
+        <select name="timeline"><option>now</option><option selected>soon</option><option>later</option></select>
+      </label>
+      <label>Language <input name="language" value="English"></label>
+      <label class="wide">Public summary <textarea name="summary" required rows="3" placeholder="What is wanted or offered, plain words only"></textarea></label>
+      <label>Private name <input name="private_name" placeholder="Sealed in the room"></label>
+      <label>Private contact <input name="private_contact" placeholder="Sealed in the room"></label>
+      <label class="wide">Trust notes <textarea name="trust" rows="2" placeholder="Proof ready, references ready, budget approved"></textarea></label>
+      <button type="submit">Add card</button>
+    </form>
+  </section>
+  <section aria-label="Match board">
+    <h2>Match board</h2>
+    <div id="matches"></div>
+  </section>
+  <section aria-label="Sealed room">
+    <h2>Sealed room</h2>
+    <div id="room"></div>
+    <label class="switch"><input type="checkbox" id="consentOne"> Side one consent</label>
+    <label class="switch"><input type="checkbox" id="consentTwo"> Side two consent</label>
+    <label class="switch"><input type="checkbox" id="terms"> Terms checked</label>
+    <button id="filePacket" type="button" disabled>File packet</button>
+    <p id="packetStatus" class="note">Reveal stays locked until all three switches are on.</p>
+    <pre id="packetPreview"></pre>
+  </section>
+  <section aria-label="Audit log">
+    <h2>Audit log</h2>
+    <ul id="audit"></ul>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
