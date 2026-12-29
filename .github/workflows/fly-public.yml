@@ -10,7 +10,7 @@ jobs:
           curl -L https://fly.io/install.sh | sh
           export PATH="$HOME/.fly/bin:$PATH"
           fly version
-          fly auth login
+          env -u CI -u GITHUB_ACTIONS -u GITHUB_ACTION -u RUNNER_OS -u RUNNER_NAME fly auth login
           fly auth whoami
           fly sprites --help || true
           fly sprites config update --help || true
