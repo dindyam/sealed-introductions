@@ -1,0 +1,27 @@
+name: extract
+on: [workflow_dispatch, push]
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract package
+        run: |
+          mkdir -p /tmp/pkg
+          unzip -o sealed-introductions-repo.zip -d /tmp/pkg
+          count=$(find /tmp/pkg -mindepth 1 -maxdepth 1 | wc -l)
+          if [ "$count" -eq 1 ] && [ -d "$(find /tmp/pkg -mindepth 1 -maxdepth 1)" ]; then
+            src=$(find /tmp/pkg -mindepth 1 -maxdepth 1)
+            cp -a "$src"/. .
+          else
+            cp -a /tmp/pkg/. .
+          fi
+          rm -f sealed-introductions-repo.zip
+          rm -rf .github
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract Sealed Introductions contents"
+          git push
