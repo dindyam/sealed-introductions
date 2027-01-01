@@ -77,6 +77,53 @@ def desk_counts(state):
     }
 
 
+def opportunity_desk(state):
+    matches = rank_matches(state["cards"])
+    lanes = {}
+    for card in state["cards"]:
+        lane = lanes.setdefault(redact(card["category"]).strip().lower() or "general", {
+            "category": redact(card["category"]),
+            "wants": 0,
+            "offers": 0,
+            "strong_matches": 0,
+            "best_score": 0,
+            "next_action": "Add the missing side before any introduction.",
+        })
+        lane["wants" if card["side"] == "want" else "offers"] += 1
+    for match in matches:
+        key = match["want"]["category"].strip().lower()
+        lane = lanes.get(key)
+        if lane is None:
+            continue
+        lane["best_score"] = max(lane["best_score"], match["score"])
+        if match["score"] >= 70 and match["want"]["category"].strip().lower() == match["offer"]["category"].strip().lower():
+            lane["strong_matches"] += 1
+    for lane in lanes.values():
+        if lane["strong_matches"]:
+            lane["next_action"] = "Open the strongest pair in the sealed room and check consent and terms."
+        elif lane["wants"] and lane["offers"]:
+            lane["next_action"] = "Review missing proof before asking either side for consent."
+    return sorted(lanes.values(), key=lambda item: (item["best_score"], item["strong_matches"]), reverse=True)
+
+
+def packet_summary(match, want, offer):
+    lines = [
+        "Sealed Introductions, exportable packet summary",
+        "Future of Work opportunity desk",
+        "Score, " + str(match["score"]) + " of 100",
+        "Category, " + redact(want["category"]),
+        "Place, " + redact(want["place"]) + " and " + redact(offer["place"]),
+        "Want summary, " + redact(want["summary"]),
+        "Offer summary, " + redact(offer["summary"]),
+        "Why it fits, " + " ".join(match["reasons"]),
+        "Missing proof, " + (" ".join(match["missing"]) or "none"),
+        "Consent record, side one yes, side two yes, terms checked",
+        "Privacy, names and contacts are not included in this export.",
+        "Next step, the human makes the introduction after this packet.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
 def find_card(state, card_id):
     for card in state["cards"]:
         if card["id"] == card_id:
@@ -160,6 +207,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(
                 {
                     "desk": desk_counts(state),
+                    "opportunity_desk": opportunity_desk(state),
                     "cards": [public_card(card) for card in state["cards"]],
                     "matches": rank_matches(state["cards"]),
                     "packets": state.get("packets", []),
@@ -222,6 +270,30 @@ class Handler(BaseHTTPRequestHandler):
             audit(state, "card added", side + " card added in " + card["category"] + ".")
             save_state(state)
             self.send_json({"ok": True, "card": public_card(card), "desk": desk_counts(state)})
+            return
+
+        if route == "/api/export_summary":
+            want = find_card(state, str(payload.get("want_id", "")))
+            offer = find_card(state, str(payload.get("offer_id", "")))
+            if not want or not offer or want["side"] != "want" or offer["side"] != "offer":
+                self.send_json({"error": "pair not found"}, 404)
+                return
+            if not reveal_allowed(payload.get("consent_one"), payload.get("consent_two"), payload.get("terms")):
+                audit(state, "export refused", "Consent or terms incomplete, packet summary not exported.")
+                save_state(state)
+                self.send_json({"ok": False, "error": "Export refused, both consent switches and the terms switch must be on."}, 403)
+                return
+            match = next((item for item in rank_matches(state["cards"]) if item["want_id"] == want["id"] and item["offer_id"] == offer["id"]), None)
+            if match is None:
+                self.send_json({"error": "pair not found"}, 404)
+                return
+            audit(state, "packet summary exported", "Masked summary exported, score " + str(match["score"]) + ".")
+            save_state(state)
+            self.send_json({
+                "ok": True,
+                "filename": "sealed-introduction-summary.txt",
+                "summary": packet_summary(match, want, offer),
+            })
             return
 
         if route == "/api/packet":

@@ -14,6 +14,9 @@ Sealed Introductions is a personal matchmaker agent for Hackmas. It matches want
 8. Public summaries are redacted for email shaped and phone shaped strings.
 9. The audit log records card adds, refused reveals, duplicate guards, packet results, and seed resets.
 10. Sweater Mode turns the same workflow gloriously tacky for formal occasions.
+11. BeyondTomorrow update, Future of Work opportunity desk groups lanes by category with wants, offers, strong matches, best score and next safe action.
+12. BeyondTomorrow update, exportable packet summary downloads after double consent and terms, with names and contacts excluded.
+13. BeyondTomorrow update, judge demo seed adds a fictional remote community work want and offer pair scoring 100.
 
 ## Box connector
 
@@ -32,7 +35,7 @@ When no gateway URL is set, the app saves the packet locally and labels it local
 
 ## Tests
 
-Run python3 tests/test_app.py
+Run python3 -m unittest discover -s tests -v
 
 ## Honest limits
 

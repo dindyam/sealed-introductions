@@ -1,1 +1,97 @@
-{"audit":[],"cards":[{"budget":"medium","category":"packaging","id":"want_packaging","language":"English","place":"North City","private_contact":"sealed by demo","private_name":"Mira Lane","side":"want","summary":"Bakery group wants a reliable packaging supplier for three shops, small runs first, steady weekly orders after proof.","timeline":"soon","trust":"Three trading shops, manager reference ready, first order budget approved."},{"budget":"medium","category":"packaging","id":"offer_packaging","language":"English","place":"North City","private_contact":"sealed by demo","private_name":"Jonas Reed","side":"offer","summary":"Packaging maker offers small runs, fast local delivery, sample pack ready for a first trial order.","timeline":"soon","trust":"Workshop photos ready, two cafe references ready, sample pack in stock."},{"budget":"small","category":"training","id":"want_training","language":"English","place":"River Town","private_contact":"sealed by demo","private_name":"Ana Vale","side":"want","summary":"Cafe owner wants weekend staff training for a new team, two short sessions, simple checklists.","timeline":"later","trust":"Cafe lease signed, team list ready, owner will attend both sessions."},{"budget":"small","category":"training","id":"offer_training","language":"English","place":"River Town","private_contact":"sealed by demo","private_name":"Theo Moss","side":"offer","summary":"Trainer offers a two day cafe course with checklists, practice shifts, and a follow up visit.","timeline":"soon","trust":"Course outline ready, past cafe reference ready, materials printed."},{"budget":"large","category":"catering","id":"want_catering","language":"Spanish","place":"Harbor City","private_contact":"sealed by demo","private_name":"Lena Cruz","side":"want","summary":"Office manager wants a catering partner for monthly team lunches, clear menu, clear invoice.","timeline":"now","trust":"Office budget approved, monthly calendar ready, decision maker named in private notes."}],"packets":[]}
+{
+  "audit": [],
+  "cards": [
+    {
+      "budget": "medium",
+      "category": "packaging",
+      "id": "want_packaging",
+      "language": "English",
+      "place": "North City",
+      "private_contact": "sealed by demo",
+      "private_name": "Mira Lane",
+      "side": "want",
+      "summary": "Bakery group wants a reliable packaging supplier for three shops, small runs first, steady weekly orders after proof.",
+      "timeline": "soon",
+      "trust": "Three trading shops, manager reference ready, first order budget approved."
+    },
+    {
+      "budget": "medium",
+      "category": "packaging",
+      "id": "offer_packaging",
+      "language": "English",
+      "place": "North City",
+      "private_contact": "sealed by demo",
+      "private_name": "Jonas Reed",
+      "side": "offer",
+      "summary": "Packaging maker offers small runs, fast local delivery, sample pack ready for a first trial order.",
+      "timeline": "soon",
+      "trust": "Workshop photos ready, two cafe references ready, sample pack in stock."
+    },
+    {
+      "budget": "small",
+      "category": "training",
+      "id": "want_training",
+      "language": "English",
+      "place": "River Town",
+      "private_contact": "sealed by demo",
+      "private_name": "Ana Vale",
+      "side": "want",
+      "summary": "Cafe owner wants weekend staff training for a new team, two short sessions, simple checklists.",
+      "timeline": "later",
+      "trust": "Cafe lease signed, team list ready, owner will attend both sessions."
+    },
+    {
+      "budget": "small",
+      "category": "training",
+      "id": "offer_training",
+      "language": "English",
+      "place": "River Town",
+      "private_contact": "sealed by demo",
+      "private_name": "Theo Moss",
+      "side": "offer",
+      "summary": "Trainer offers a two day cafe course with checklists, practice shifts, and a follow up visit.",
+      "timeline": "soon",
+      "trust": "Course outline ready, past cafe reference ready, materials printed."
+    },
+    {
+      "budget": "large",
+      "category": "catering",
+      "id": "want_catering",
+      "language": "Spanish",
+      "place": "Harbor City",
+      "private_contact": "sealed by demo",
+      "private_name": "Lena Cruz",
+      "side": "want",
+      "summary": "Office manager wants a catering partner for monthly team lunches, clear menu, clear invoice.",
+      "timeline": "now",
+      "trust": "Office budget approved, monthly calendar ready, decision maker named in private notes."
+    },
+    {
+      "id": "want_community_work",
+      "side": "want",
+      "category": "community work",
+      "place": "remote",
+      "budget": "medium",
+      "timeline": "now",
+      "language": "English",
+      "summary": "Small software team wants a remote community manager for launch week, daily replies, clear reporting, start this week.",
+      "private_name": "Nia Hart",
+      "private_contact": "sealed by demo",
+      "trust": "Launch date set, budget approved, product demo ready, decision maker ready."
+    },
+    {
+      "id": "offer_community_work",
+      "side": "offer",
+      "category": "community work",
+      "place": "remote",
+      "budget": "medium",
+      "timeline": "now",
+      "language": "English",
+      "summary": "Community manager offers launch week replies, member welcome, issue notes and a daily summary for the team.",
+      "private_name": "Owen Vale",
+      "private_contact": "sealed by demo",
+      "trust": "Portfolio ready, references ready, availability confirmed for launch week."
+    }
+  ],
+  "packets": []
+}
