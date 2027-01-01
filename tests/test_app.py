@@ -143,3 +143,33 @@ class SecurityFixTests(unittest.TestCase):
         self.assertFalse(app.post_guard_ok({"Content-Type": "text/plain", "X-Sealed-Request": "1"}))
         os.environ.pop("ALLOW_SEED_RESET", None)
         self.assertFalse(app.reset_allowed())
+
+
+class BeyondTomorrowUpdateTests(unittest.TestCase):
+    def test_opportunity_desk_groups_work_lanes(self):
+        import app
+        lanes = app.opportunity_desk({"cards": [WANT, OFFER]})
+        self.assertEqual(lanes[0]["category"], "packaging")
+        self.assertEqual(lanes[0]["best_score"], 100)
+        self.assertEqual(lanes[0]["strong_matches"], 1)
+        self.assertIn("sealed room", lanes[0]["next_action"])
+
+    def test_packet_summary_export_is_masked_and_redacted(self):
+        import app
+        match = score_pair(WANT, OFFER)
+        summary = app.packet_summary(match, WANT, OFFER)
+        self.assertIn("exportable packet summary", summary)
+        self.assertNotIn("Mira Lane", summary)
+        self.assertNotIn("Jonas Reed", summary)
+        self.assertNotIn("mira@example.com", summary)
+        self.assertIn("names and contacts are not included", summary)
+
+    def test_judge_seed_has_future_of_work_pair(self):
+        import app
+        state = app.load_seed()
+        lanes = app.opportunity_desk(state)
+        community = [lane for lane in lanes if lane["category"] == "community work"]
+        self.assertEqual(len(community), 1)
+        self.assertEqual(community[0]["best_score"], 100)
+        self.assertEqual(community[0]["wants"], 1)
+        self.assertEqual(community[0]["offers"], 1)
